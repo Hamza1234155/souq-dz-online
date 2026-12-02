@@ -1,0 +1,108 @@
+/* Shared Arabic RTL interface styles */
+:root {
+  color-scheme: light;
+  --green: #176b4d;
+  --green-dark: #104c38;
+  --green-soft: #e8f4ed;
+  --ink: #17231e;
+  --muted: #718078;
+  --line: #e5ebe7;
+  --surface: #fff;
+  --canvas: #f5f8f6;
+  --danger: #b42318;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font: inherit; }
+.auth-page { padding: 28px; display: grid; place-items: center; }
+.auth-layout { width: min(1050px, 100%); min-height: 650px; display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: 0 24px 70px #193d2d12; }
+.welcome-panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 42px; color: white; background: radial-gradient(ellipse at 10% 85%, #31825c 0, transparent 40%), linear-gradient(145deg, #15583f, #0d392d); }
+.brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; color: inherit; font-size: 19px; font-weight: 750; }
+.brand:hover { text-decoration: none; }
+.brand small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; opacity: .76; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; color: var(--green-dark); background: white; font-size: 22px; font-weight: 800; }
+.welcome-copy { max-width: 360px; margin: 55px 0; }
+.welcome-copy h1 { margin: 14px 0; font-size: clamp(42px, 5vw, 58px); line-height: 1.25; letter-spacing: -1.5px; }
+.welcome-copy > p:last-child { max-width: 340px; color: #e4eee8; font-size: 16px; line-height: 1.9; }
+.eyebrow { margin: 0 0 9px; color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .3px; }
+.welcome-panel .eyebrow, .panel-footnote { color: #c3ddce; }
+.panel-footnote { margin: 0; font-size: 12px; }
+.form-panel { display: grid; place-items: center; padding: 48px; }
+.form-wrap { width: min(390px, 100%); }
+.mobile-brand { display: none; align-items: center; gap: 10px; margin-bottom: 35px; color: var(--green-dark); font-weight: 750; }
+.mobile-brand .brand-mark { width: 36px; height: 36px; color: #fff; background: var(--green); }
+.form-wrap h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.5px; }
+.muted { color: var(--muted); line-height: 1.8; }
+.form-wrap > .muted { margin: 0 0 30px; }
+form { display: grid; gap: 10px; }
+form label { margin-top: 8px; font-size: 13px; font-weight: 700; }
+input { width: 100%; min-height: 49px; padding: 12px 14px; border: 1px solid #dce5df; border-radius: 11px; outline: none; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+input::placeholder { color: #a0aaa4; }
+input:focus { border-color: #39936b; box-shadow: 0 0 0 3px #176b4d19; }
+.form-meta { margin: 2px 0 8px; text-align: left; font-size: 13px; }
+.button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 11px; cursor: pointer; font-weight: 700; transition: background .2s, transform .2s; }
+.button:disabled { cursor: wait; opacity: .65; }
+.button-primary { margin-top: 9px; color: white; background: var(--green); }
+.button-primary:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-1px); }
+.button-quiet { color: #42544a; background: white; border: 1px solid var(--line); }
+.button-quiet:hover { background: var(--canvas); }
+.form-message, .dashboard-message { min-height: 20px; margin: 2px 0 0; color: var(--danger); font-size: 13px; line-height: 1.7; }
+.form-message.success, .dashboard-message.success { color: var(--green); }
+.auth-switch { margin: 25px 0 0; color: var(--muted); text-align: center; font-size: 13px; }
+.auth-switch a { margin-right: 4px; font-weight: 700; }
+.dashboard-page { background: var(--canvas); }
+.topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 12px max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); background: white; }
+.brand-dark { color: var(--green-dark); font-size: 17px; }
+.brand-dark .brand-mark { color: white; background: var(--green); }
+.dashboard-main { width: min(100% - 48px, 1000px); margin: 55px auto; }
+.dashboard-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+.dashboard-heading h1 { margin: 0; font-size: clamp(28px, 4vw, 36px); }
+.dashboard-heading .muted { margin: 8px 0 0; }
+.avatar { width: 60px; height: 60px; display: grid; place-items: center; border: 1px solid #d7e9dd; border-radius: 20px; color: var(--green); background: var(--green-soft); font-size: 24px; font-weight: 800; }
+.profile-card { padding: 27px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 8px 28px #193d2d08; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.section-heading h2, .coming-soon h2 { margin: 0; font-size: 19px; }
+.status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 20px; color: var(--green); background: var(--green-soft); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #31a36c; }
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-top: 23px; }
+.profile-item { min-width: 0; display: grid; gap: 8px; }
+.profile-item > span { color: var(--muted); font-size: 12px; }
+.profile-item strong { overflow-wrap: anywhere; font-size: 14px; }
+.account-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px !important; }
+.coming-soon { display: flex; align-items: center; gap: 17px; margin-top: 20px; padding: 22px; border: 1px solid #dcebe1; border-radius: 18px; background: #f1f8f3; }
+.coming-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 13px; color: var(--green); background: white; font-size: 22px; }
+.coming-soon p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.coming-label { margin-right: auto; padding: 6px 10px; border-radius: 20px; color: var(--green); background: white; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.security-note { margin: 20px 2px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+@media (max-width: 720px) {
+  .auth-page { display: block; padding: 0; background: white; }
+  .auth-layout { min-height: 100vh; display: block; border: 0; border-radius: 0; box-shadow: none; }
+  .welcome-panel { display: none; }
+  .form-panel { min-height: 100vh; display: block; padding: 30px 24px; }
+  .form-wrap { width: min(420px, 100%); margin: 0 auto; padding-top: 12px; }
+  .mobile-brand { display: flex; }
+  .topbar { min-height: 68px; padding: 10px 18px; }
+  .brand-dark { font-size: 15px; }
+  .brand-dark .brand-mark { width: 37px; height: 37px; border-radius: 12px; }
+  .button-quiet { min-height: 40px; padding: 8px 12px; font-size: 12px; }
+  .dashboard-main { width: calc(100% - 32px); margin: 32px auto; }
+  .dashboard-heading { margin-bottom: 23px; }
+  .avatar { width: 49px; height: 49px; border-radius: 16px; }
+  .profile-card { padding: 20px 17px; }
+  .profile-grid { grid-template-columns: 1fr; gap: 18px; }
+  .coming-soon { align-items: flex-start; gap: 12px; padding: 17px 14px; }
+  .coming-icon { width: 36px; height: 36px; }
+  .coming-soon h2 { font-size: 16px; }
+  .coming-soon p { font-size: 12px; }
+  .coming-label { align-self: flex-start; padding: 5px 8px; }
+}
+@media (max-width: 380px) {
+  .form-panel { padding-right: 19px; padding-left: 19px; }
+  .section-heading { align-items: flex-start; }
+  .status-pill { font-size: 10px; }
+  .coming-label { display: none; }
+}

@@ -1,43 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b4d">
+  <title>إنشاء حساب | سوق DZ أونلاين</title>
+  <link rel="stylesheet" href="styles.css">
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyD2tQzA0GYaICs3WcFRzfXKtaKK06r9s5E",
-      authDomain: "souq-dz-online.firebaseapp.com",
-      projectId: "souq-dz-online",
-      storageBucket: "souq-dz-online.firebasestorage.app",
-      messagingSenderId: "532907223542",
-      appId: "1:532907223542:web:6c2fdb1b65dc2e044d7fd7",
-      measurementId: "G-8ZX8C5Y8P2"
-    };
-    firebase.initializeApp(firebaseConfig);
-  </script>
-  <style>
-    body { font-family: Arial; text-align: center; padding: 20px; }
-    input, button { margin: 10px; padding: 10px; width: 90%; max-width: 300px; border-radius: 5px; }
-    button { background-color: #2e7d32; color: white; border: none; }
-  </style>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="firebase-config.js"></script>
+  <script defer src="auth.js"></script>
 </head>
-<body>
-  <h2>🆕 إنشاء حساب</h2>
-  <input type="email" id="email" placeholder="📧 البريد الإلكتروني"><br>
-  <input type="password" id="password" placeholder="🔒 كلمة المرور"><br>
-  <button onclick="signup()">تسجيل</button>
-  <p id="msg"></p>
-  <a href="index.html">🔙 العودة</a>
-
-  <script>
-    function signup() {
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      firebase.auth().createUserWithEmailAndPassword(email, password)
-        .then(() => document.getElementById("msg").innerText = "✅ تم إنشاء الحساب!")
-        .catch(err => document.getElementById("msg").innerText = "❌ " + err.message);
-    }
-  </script>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="welcome-panel" aria-label="نبذة عن سوق DZ أونلاين">
+      <a class="brand" href="index.html"><span class="brand-mark">س</span><span>سوق DZ <small>أونلاين</small></span></a>
+      <div class="welcome-copy">
+        <p class="eyebrow">ابدأ رحلتك معنا</p>
+        <h1>حسابك<br>في خطوات</h1>
+        <p>أنشئ ملفك الشخصي للوصول إلى لوحة التحكم ومتابعة حسابك بسهولة.</p>
+      </div>
+      <p class="panel-footnote">بياناتك الأساسية محفوظة في ملفك الشخصي.</p>
+    </section>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand"><span class="brand-mark">س</span><span>سوق DZ أونلاين</span></div>
+        <p class="eyebrow">حساب جديد</p>
+        <h2>إنشاء حساب</h2>
+        <p class="muted">املأ البيانات التالية للبدء.</p>
+        <form data-auth-form="signup" novalidate>
+          <label for="displayName">الاسم الكامل</label>
+          <input id="displayName" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="كيف نناديك؟" required>
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="password">كلمة المرور</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="ثمانية أحرف على الأقل" required>
+          <button class="button button-primary" type="submit">إنشاء الحساب</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch">لديك حساب بالفعل؟ <a href="index.html">سجّل الدخول</a></p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

@@ -1,45 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b4d">
+  <title>لوحة التحكم | سوق DZ أونلاين</title>
+  <link rel="stylesheet" href="styles.css">
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyD2tQzA0GYaICs3WcFRzfXKtaKK06r9s5E",
-      authDomain: "souq-dz-online.firebaseapp.com",
-      projectId: "souq-dz-online",
-      storageBucket: "souq-dz-online.firebasestorage.app",
-      messagingSenderId: "532907223542",
-      appId: "1:532907223542:web:6c2fdb1b65dc2e044d7fd7",
-      measurementId: "G-8ZX8C5Y8P2"
-    };
-    firebase.initializeApp(firebaseConfig);
-  </script>
-  <style>
-    body { font-family: Arial; text-align: center; padding: 20px; }
-    button { margin-top: 20px; padding: 10px; background-color: #d32f2f; color: white; border: none; border-radius: 5px; }
-  </style>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="firebase-config.js"></script>
+  <script defer src="dashboard.js"></script>
 </head>
-<body>
-  <h2>👋 أهلاً بك في سوق DZ</h2>
-  <p id="user-info">جاري التحقق من حسابك...</p>
-  <button onclick="logout()">🚪 تسجيل الخروج</button>
-
-  <script>
-    firebase.auth().onAuthStateChanged(user => {
-      if (user) {
-        document.getElementById("user-info").innerText = "📧 " + user.email;
-      } else {
-        window.location.href = "index.html";
-      }
-    });
-
-    function logout() {
-      firebase.auth().signOut().then(() => {
-        window.location.href = "index.html";
-      });
-    }
-  </script>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="brand brand-dark" href="dashboard.html"><span class="brand-mark">س</span><span>سوق DZ <small>أونلاين</small></span></a>
+    <button class="button button-quiet" id="logoutButton" type="button">تسجيل الخروج</button>
+  </header>
+  <main class="dashboard-main">
+    <div class="dashboard-heading">
+      <div><p class="eyebrow">لوحة التحكم</p><h1>مرحباً، <span id="user-name">...</span></h1><p class="muted">هذه مساحتك الشخصية في سوق DZ أونلاين.</p></div>
+      <div class="avatar" id="user-avatar" aria-hidden="true">س</div>
+    </div>
+    <section class="profile-card" aria-labelledby="profile-title">
+      <div class="section-heading"><div><p class="eyebrow">حسابك</p><h2 id="profile-title">الملف الشخصي</h2></div><span class="status-pill"><span class="status-dot"></span> حساب نشط</span></div>
+      <div class="profile-grid">
+        <div class="profile-item"><span>الاسم</span><strong id="profile-name">جارٍ التحميل...</strong></div>
+        <div class="profile-item"><span>البريد الإلكتروني</span><strong id="profile-email" dir="ltr">جارٍ التحميل...</strong></div>
+        <div class="profile-item"><span>معرّف الحساب</span><strong class="account-id" id="profile-uid">جارٍ التحميل...</strong></div>
+      </div>
+      <p class="dashboard-message" id="dashboard-message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="coming-soon" aria-label="مزايا ق��دمة">
+      <div class="coming-icon" aria-hidden="true">✦</div>
+      <div><h2>مساحتك تتطور</h2><p>ستظهر هنا مزايا المنصة بعد إطلاق مراحلها التالية. لا يوجد حالياً رصيد أو نظام مهام مفعّل.</p></div>
+      <span class="coming-label">قريباً</span>
+    </section>
+    <p class="security-note">نحافظ على بيانات ملفك الشخصي، ولا يمكنك تعديل أرصدة أو نقاط من هذه الواجهة.</p>
+  </main>
 </body>
 </html>
